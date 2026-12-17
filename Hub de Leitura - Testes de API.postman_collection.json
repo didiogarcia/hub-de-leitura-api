@@ -1,0 +1,526 @@
+{
+  "info": {
+    "_postman_id": "c3d851e1-1a31-4e30-aada-a951ff8c2c6a",
+    "name": "Hub de Leitura - Testes de API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60808445",
+    "_collection_link": "https://go.postman.co/collection/60808445-c3d851e1-1a31-4e30-aada-a951ff8c2c6a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "Login - Administrador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Login realizado com sucesso\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Dados do administrador estão corretos\", function () {",
+                  "    const resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.id).to.eql(1);",
+                  "    pm.expect(resposta.name).to.eql(\"Bibliotecário Admin\");",
+                  "    pm.expect(resposta.email).to.eql(\"admin@biblioteca.com\");",
+                  "    pm.expect(resposta.isAdmin).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"Token de autenticação foi gerado\", function () {",
+                  "    const resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.token).to.be.a(\"string\");",
+                  "    pm.expect(resposta.token).to.include(\"Bearer \");",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"admin@biblioteca.com\",\r\n  \"password\": \"admin123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Usuário comum",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login do usuário comum realizado com sucesso\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Dados do usuário estão corretos\", function () {",
+                  "    const resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.email).to.eql(\"usuario@teste.com\");",
+                  "    pm.expect(resposta.isAdmin).to.eql(false);",
+                  "});",
+                  "",
+                  "pm.test(\"Token de autenticação foi gerado\", function () {",
+                  "    const resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.token).to.be.a(\"string\");",
+                  "    pm.expect(resposta.token).to.include(\"Bearer \");",
+                  "});",
+                  "",
+                  "const resposta = pm.response.json();",
+                  "",
+                  "pm.environment.set(",
+                  "    \"token_user\",",
+                  "    resposta.token.replace(/^Bearer\\s+/i, \"\")",
+                  ");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"usuario@teste.com\",\r\n  \"password\": \"user123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Catálogo de Livros",
+      "item": [
+        {
+          "name": "Listar todos os livros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrar livros por categoria",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar livro por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar categorias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar autores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar novo livro",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar livro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Livro atualizado com sucesso\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Título do livro foi atualizado\", function () {",
+                  "    const resposta = pm.response.json();",
+                  "    const livro = resposta.book || resposta;",
+                  "",
+                  "    pm.expect(livro.title).to.eql(",
+                  "        \"O Guardião das Sombras - Teste QA Atualizado\"",
+                  "    );",
+                  "});",
+                  "",
+                  "pm.test(\"Dados atualizados estão corretos\", function () {",
+                  "    const resposta = pm.response.json();",
+                  "    const livro = resposta.book || resposta;",
+                  "",
+                  "    pm.expect(livro.description).to.eql(",
+                  "        \"Livro atualizado durante os testes de API da EBAC.\"",
+                  "    );",
+                  "    pm.expect(livro.pages).to.eql(280);",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n  \"title\": \"O Guardião das Sombras - Teste QA Atualizado\",\r\n  \"description\": \"Livro atualizado durante os testes de API da EBAC.\",\r\n  \"pages\": 280\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/books/{{livro_teste_id}}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "books",
+                "{{livro_teste_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir livro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Livro excluído com sucesso\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Mensagem de exclusão está correta\", function () {",
+                  "    const resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.message).to.eql(",
+                  "        \"Livro deletado com sucesso.\"",
+                  "    );",
+                  "});",
+                  "",
+                  "pm.test(\"Dados do livro excluído estão corretos\", function () {",
+                  "    const resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.deletedBook.id).to.eql(24);",
+                  "    pm.expect(resposta.deletedBook.title).to.eql(",
+                  "        \"O Guardião das Sombras - Teste QA Atualizado\"",
+                  "    );",
+                  "    pm.expect(resposta.deletedBook.author).to.eql(\"Mariana Costa\");",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/books/{{livro_teste_id}}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "books",
+                "{{livro_teste_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validar livro excluído",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Livro excluído retorna status 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test(\"Mensagem informa que o livro não foi encontrado\", function () {",
+                  "    const resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.message).to.eql(",
+                  "        \"Livro não encontrado.\"",
+                  "    );",
+                  "});",
+                  "",
+                  "pm.test(\"ID informado corresponde ao livro excluído\", function () {",
+                  "    const resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.bookId).to.eql(24);",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/books/{{livro_teste_id}}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "books",
+                "{{livro_teste_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar livro sem título",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar livros sem autenticação",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar livro sem autenticação",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cadastro sem autenticação retorna erro 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"API informa que a autenticação é necessária\", function () {",
+                  "    const resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.message).to.be.a(\"string\");",
+                  "    pm.expect(resposta.message.toLowerCase()).to.match(",
+                  "        /token|autentica|autoriz/",
+                  "    );",
+                  "});",
+                  "",
+                  "pm.test(\"Cadastro não foi realizado\", function () {",
+                  "    const resposta = pm.response.json();",
+                  "",
+                  "    pm.expect(resposta.book).to.be.undefined;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Livro Teste Sem Autenticacao\",\r\n  \"author\": \"Mariana Costa\",\r\n  \"description\": \"Teste para verificar bloqueio de cadastro sem autenticação.\",\r\n  \"category\": \"Fantasia\",\r\n  \"isbn\": \"9786500888888\",\r\n  \"editor\": \"Editora Teste\",\r\n  \"language\": \"Português\",\r\n  \"publication_year\": 2025,\r\n  \"pages\": 180,\r\n  \"format\": \"Físico\",\r\n  \"total_copies\": 2,\r\n  \"available_copies\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/books",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "books"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar livro como usuário comum",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_user}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Livro Teste Usuario Comum\",\r\n  \"author\": \"Carlos Oliveira\",\r\n  \"description\": \"Teste de permissão para usuário sem perfil administrativo.\",\r\n  \"category\": \"Ficção\",\r\n  \"isbn\": \"9786500777777\",\r\n  \"editor\": \"Editora Teste\",\r\n  \"language\": \"Português\",\r\n  \"publication_year\": 2025,\r\n  \"pages\": 200,\r\n  \"format\": \"Físico\",\r\n  \"total_copies\": 3,\r\n  \"available_copies\": 3\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/books",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "books"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
